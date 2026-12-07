@@ -175,7 +175,7 @@ describe('renderSvg', () => {
     const value: Card = { ...card, header: { text: 'feedsmith', icon: { element } } }
     const result = await renderElement(value)
 
-    expect(findUndefinedStyles(result.element)).toEqual([])
+    expect(findUndefinedStyles(result.element)).toHaveLength(0)
   })
 
   it('should pass the icon height to an element that sets none', async () => {
