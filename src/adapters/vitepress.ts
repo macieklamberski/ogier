@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { isFunction, parseUrl, t } from 'trousse'
+import { isFunction, parseUrl, setKey, t } from 'trousse'
 import type {
   DefaultTheme,
   HeadConfig,
@@ -107,7 +107,7 @@ export const vitepress = (options: VitepressOptions): VitepressHooks => {
       )
     }
 
-    sources[file] = pageData.relativePath
+    setKey(sources, file, pageData.relativePath)
 
     const homeCard: Card = siteData.description
       ? { description: siteData.description }
