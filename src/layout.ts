@@ -424,16 +424,10 @@ const renderRail = (context: RenderContext): Node | undefined => {
     return
   }
 
-  const src = toDataUri(renderPattern(background, sizes, theme), 'image/svg+xml')
-  const style = {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    width: sizes.railWidth,
-    height: sizes.cardHeight,
-  }
+  const { type, props } = renderPattern(background, sizes, theme)
+  const style = { position: 'absolute', top: 0, right: 0 }
 
-  return { type: 'img', props: { src, style } }
+  return { type, props: { ...props, style } }
 }
 
 const renderBackground = (context: RenderContext): Node | undefined => {

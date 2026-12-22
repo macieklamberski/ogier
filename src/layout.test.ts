@@ -275,15 +275,13 @@ describe('render', () => {
       props: { style: { fontSize: 72, fontWeight: 700, lineHeight: 1.15 } },
     }
     const expectedRail = {
-      type: 'img',
-      props: { style: { position: 'absolute', right: 0, width: 600, height: 630 } },
+      type: 'svg',
+      props: { width: 600, height: 630, style: { position: 'absolute', right: 0 } },
     }
 
     expect(findByText(root, 'feedsmith')).toMatchObject(expectedHeader)
     expect(findByText(root, 'Parsing namespaces')).toMatchObject(expected)
     expect(findByStyle(root, 'right', 0)).toMatchObject(expectedRail)
-    const railSrc = findByStyle(root, 'right', 0)?.props.src
-    expect(railSrc).toStartWith('data:image/svg+xml;base64,')
     expect(findByStyle(root, 'background', '#ff8c4d')).toBeUndefined()
   })
 
