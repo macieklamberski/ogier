@@ -325,6 +325,14 @@ describe('renderPng', () => {
     expect(header).toEqual(expected)
   })
 
+  it('should draw a pattern color given in OKLCH like the same color in hex', async () => {
+    const renderDots = (pattern: string) => {
+      return renderPng(card, { theme: { ...dark, pattern }, background: { pattern: 'dots' } })
+    }
+
+    expect(await renderDots('oklch(1 0 0)')).toEqual(await renderDots('#ffffff'))
+  })
+
   it('should throw when the card image is WebP', () => {
     const value: Card = { ...card, image: { file: './cover.webp' } }
     const throwing = () => renderPng(value)
