@@ -9,11 +9,13 @@ import type {
   SiteData,
   TransformContext,
 } from 'vitepress'
+import { faviconSize } from '../defaults.js'
+import { renderFavicon } from '../favicon.js'
 import locales from '../locales.json' with { type: 'json' }
 import { composeMetadata, composeMetaTags, getImageUrl } from '../metadata.js'
 import { createRenderer } from '../render.js'
-import type { Card, ImageRef, Style } from '../types/index.js'
-import { faviconSize, renderFavicon } from '../utils/favicon.js'
+import type { Card, ImageRef } from '../types/card.js'
+import type { Style } from '../types/style.js'
 
 export type VitepressSiteData = SiteData<DefaultTheme.Config>
 

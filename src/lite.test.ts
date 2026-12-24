@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'bun:test'
 import { readFile } from 'node:fs/promises'
 import { t } from 'trousse'
-import { renderElement as renderFullElement } from './index.js'
 import { createRenderer, renderElement } from './lite.js'
 import locales from './locales.json' with { type: 'json' }
-import type { Card, FontFile, Style } from './types/index.js'
+import { renderElement as renderFullElement } from './render.js'
+import type { Card, FontFile } from './types/card.js'
+import type { Style } from './types/style.js'
 
 const readWeights = (family: string, weights: Array<number>): Promise<Array<FontFile>> => {
   return Promise.all(

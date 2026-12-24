@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { t } from 'trousse'
 import locales from '../locales.json' with { type: 'json' }
-import type { Icon } from '../types/index.js'
+import type { Icon } from '../types/render.js'
 import { loadImage } from './icons.js'
 
 describe('loadImage', () => {

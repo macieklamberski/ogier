@@ -1,9 +1,8 @@
-import locales from '../locales.json' with { type: 'json' }
-import type { ImageRef } from '../types/index.js'
-import { loadImage } from './icons.js'
-import { toDataUri } from './images.js'
-
-export const faviconSize = 192
+import { faviconSize } from './defaults.js'
+import locales from './locales.json' with { type: 'json' }
+import type { ImageRef } from './types/card.js'
+import { loadImage } from './utils/icons.js'
+import { toDataUri } from './utils/images.js'
 
 // Search engines list ICO, PNG, JPEG and a few older formats for favicons, not SVG.
 export const renderFavicon = async (ref: ImageRef, size = faviconSize): Promise<Buffer> => {

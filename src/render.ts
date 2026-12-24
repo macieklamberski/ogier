@@ -8,11 +8,10 @@ import {
   type RenderedElement,
 } from './element.js'
 import locales from './locales.json' with { type: 'json' }
-import type { Card, IconRef, ImageRef, Style } from './types/index.js'
+import type { Card, IconRef, ImageRef } from './types/card.js'
+import type { Style } from './types/style.js'
 import { loadFontsourceFamily } from './utils/fontsource.js'
 import { getExtension, loadImageFile } from './utils/icons.js'
-
-export type { RenderedElement } from './element.js'
 
 export type Renderer = ElementRenderer & {
   renderSvg: (card: Card) => Promise<string>

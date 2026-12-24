@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { Card } from '../types/index.js'
+import type { Card } from '../types/card.js'
 import { type NextParams, next } from './next.js'
 
 describe('next', () => {

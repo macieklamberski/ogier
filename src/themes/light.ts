@@ -1,4 +1,4 @@
-import type { Theme } from '../types/index.js'
+import type { Theme } from '../types/card.js'
 
 export const light: Theme = {
   bg: '#ffffff',

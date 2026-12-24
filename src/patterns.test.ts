@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import { defaultSizes } from './layout.js'
+import { defaultSizes } from './defaults.js'
 import { renderPattern } from './patterns.js'
 import { dark } from './themes/dark.js'
-import type { Node, Pattern } from './types/index.js'
+import type { Pattern } from './types/card.js'
+import type { Node } from './types/render.js'
 
 const color = dark.pattern
 const line = {

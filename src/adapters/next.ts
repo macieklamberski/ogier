@@ -1,6 +1,7 @@
 import type { MaybePromise } from 'trousse'
 import { createRenderer } from '../render.js'
-import type { Card, Style } from '../types/index.js'
+import type { Card } from '../types/card.js'
+import type { Style } from '../types/style.js'
 
 export type NextParams = Record<string, string | Array<string>>
 

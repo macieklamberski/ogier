@@ -1,5 +1,6 @@
 import { isString } from 'trousse'
-import type { ElementIcon, Icon, IconRef, ImageRef } from '../types/index.js'
+import type { IconRef, ImageRef } from '../types/card.js'
+import type { ElementIcon, Icon } from '../types/render.js'
 
 // Loads an image given as a file, which needs a file system.
 export type LoadFile = (file: string | URL, color?: string) => Promise<Icon>

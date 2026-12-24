@@ -34,12 +34,12 @@
       "default": "./dist/lite.mjs"
     },
     "./themes": {
-      "types": "./dist/themes/index.d.mts",
-      "default": "./dist/themes/index.mjs"
+      "types": "./dist/themes.d.mts",
+      "default": "./dist/themes.mjs"
     },
     "./adapters": {
-      "types": "./dist/adapters/index.d.mts",
-      "default": "./dist/adapters/index.mjs"
+      "types": "./dist/adapters.d.mts",
+      "default": "./dist/adapters.mjs"
     },
     "./package.json": "./package.json"
   },
@@ -54,7 +54,7 @@
   },
   "scripts": {
     "prepare": "lefthook install",
-    "build": "tsdown src/index.ts src/lite.ts src/themes/index.ts src/adapters/index.ts --format esm --dts --clean",
+    "build": "tsdown --entry.index src/exports/index.ts --entry.lite src/exports/lite.ts --entry.themes src/exports/themes.ts --entry.adapters src/exports/adapters.ts --format esm --dts --clean",
     "test": "bun test",
     "examples": "cd examples && bun index.ts"
   },

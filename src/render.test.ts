@@ -4,7 +4,7 @@ import { t } from 'trousse'
 import locales from './locales.json' with { type: 'json' }
 import { createRenderer, renderElement, renderPng, renderSvg } from './render.js'
 import { dark } from './themes/dark.js'
-import type { Card, Fonts } from './types/index.js'
+import type { Card, Fonts } from './types/card.js'
 
 const card: Card = {
   header: { text: 'feedsmith' },

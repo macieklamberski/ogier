@@ -2,8 +2,8 @@ import { describe, expect, it } from 'bun:test'
 import { mkdtemp, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import locales from '../locales.json' with { type: 'json' }
 import { renderFavicon } from './favicon.js'
+import locales from './locales.json' with { type: 'json' }
 
 const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])
 const svg =

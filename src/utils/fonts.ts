@@ -1,7 +1,8 @@
 import type { Font } from 'satori'
 import { t } from 'trousse'
+import { defaultFonts } from '../defaults.js'
 import locales from '../locales.json' with { type: 'json' }
-import type { FontElement, FontFile, FontRole, Fonts } from '../types/index.js'
+import type { FontElement, FontFile, FontRole, Fonts } from '../types/card.js'
 
 export type LoadedFonts = {
   fonts: Array<Font>
@@ -18,12 +19,6 @@ export type LoadFamily = (
 ) => Promise<{ fonts: Array<Font>; family: string }>
 
 type FontSource = string | Array<FontFile>
-
-const defaultFonts: Record<FontRole, string> = {
-  title: 'inter',
-  body: 'inter',
-  label: 'jetbrains-mono',
-}
 
 // The order sets the order of the loaded fonts: title, body, then label.
 const elementRoles: Record<FontElement, FontRole> = {
