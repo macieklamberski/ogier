@@ -7,9 +7,7 @@ import { resolvePackageFile } from './packages.js'
 describe('resolvePackageFile', () => {
   const initialDir = process.cwd()
 
-  afterEach(() => {
-    process.chdir(initialDir)
-  })
+  afterEach(() => process.chdir(initialDir))
 
   it('should resolve a package installed in the working directory', async () => {
     const dir = await realpath(await mkdtemp(join(tmpdir(), 'ogier-')))
