@@ -1,6 +1,6 @@
 import { isString } from 'trousse'
-import { defaultSizes } from './layout.js'
-import type { Metadata, MetadataInput, MetaTag } from './types/index.js'
+import { defaultSizes } from './defaults.js'
+import type { Metadata, MetadataInput, MetaTag } from './types/metadata.js'
 
 const slashRegex = /\//g
 const trailingSlashRegex = /\/$/

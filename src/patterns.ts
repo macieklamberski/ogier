@@ -1,4 +1,5 @@
-import type { Background, Node, Pattern, Sizes, Theme } from './types/index.js'
+import type { Background, Pattern, Sizes, Theme } from './types/card.js'
+import type { Node } from './types/render.js'
 
 type Tile = (sizes: Sizes, color: string) => { width: number; height: number; shape: Node }
 

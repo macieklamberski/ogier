@@ -8,8 +8,8 @@
     "resolveJsonModule": true,
     "types": ["bun"],
     "paths": {
-      "ogier": ["./src/index.ts"],
-      "ogier/themes": ["./src/themes/index.ts"]
+      "ogier": ["./src/exports/index.ts"],
+      "ogier/themes": ["./src/exports/themes.ts"]
     }
   },
   "include": ["src", "examples"]

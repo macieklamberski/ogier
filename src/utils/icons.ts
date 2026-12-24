@@ -2,7 +2,8 @@ import { readFile } from 'node:fs/promises'
 import { extname, isAbsolute } from 'node:path'
 import { isString, t } from 'trousse'
 import locales from '../locales.json' with { type: 'json' }
-import type { Icon, ImageRef } from '../types/index.js'
+import type { ImageRef } from '../types/card.js'
+import type { Icon } from '../types/render.js'
 import * as images from './images.js'
 import { resolvePackageFile } from './packages.js'
 

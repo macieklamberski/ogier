@@ -6,7 +6,8 @@ import {
   type RenderedElement,
 } from './element.js'
 import locales from './locales.json' with { type: 'json' }
-import type { Card, Style } from './types/index.js'
+import type { Card } from './types/card.js'
+import type { Style } from './types/style.js'
 
 // The lite entry reads nothing from disk, so it runs where Node built-ins and native modules
 // do not. Fonts come as files and images as SVG markup or data.
@@ -28,7 +29,3 @@ export const createRenderer = (style: Style = {}): ElementRenderer => {
 export const renderElement = (card: Card, style?: Style): Promise<RenderedElement> => {
   return createRenderer(style).renderElement(card)
 }
-
-export type { RenderedElement } from './element.js'
-export { composeMetadata, composeMetaTags, getImageUrl } from './metadata.js'
-export type * from './types/public.js'

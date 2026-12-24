@@ -1,15 +1,8 @@
 import { isFunction, isObject, trimObject } from 'trousse'
+import { defaultSizes } from './defaults.js'
 import { renderPattern } from './patterns.js'
-import type {
-  Align,
-  ElementIcon,
-  FontElement,
-  Icon,
-  Node,
-  RenderContext,
-  Sizes,
-  Slot,
-} from './types/index.js'
+import type { Align, FontElement, Sizes, Slot } from './types/card.js'
+import type { ElementIcon, Icon, Node, RenderContext } from './types/render.js'
 import { colorSvg, toDataUri } from './utils/images.js'
 
 type LineRole = 'header' | 'footer'
@@ -33,59 +26,6 @@ export const getFontWeights = (sizes: Sizes): Record<FontElement, Array<number>>
     byline: [sizes.bylineWeight],
     footer: [sizes.footerWeight],
   }
-}
-
-export const defaultSizes: Sizes = {
-  cardWidth: 1200,
-  cardHeight: 630,
-  cardPadding: { top: 56, right: 64, bottom: 56, left: 64 },
-  contentWidth: 800,
-  headerIcon: 56,
-  headerText: 44,
-  headerWeight: 500,
-  headerGap: 20,
-  headerTracking: '0em',
-  asideText: 26,
-  asideWeight: 500,
-  asideBaseline: 0.73,
-  asideTracking: '0em',
-  lineMaxWidth: 536,
-  iconSize: 88,
-  iconRadius: 0,
-  slotLineHeight: 1.2,
-  eyebrowText: 26,
-  eyebrowWeight: 500,
-  eyebrowTracking: '0.12em',
-  titleText: 72,
-  titleTextLong: 56,
-  titleTextLongest: 44,
-  titleLongLength: 40,
-  titleLongestLength: 90,
-  titleWeight: 700,
-  titleWeightLong: 400,
-  titleLineHeight: 1.15,
-  titleTracking: '-0.025em',
-  titleTrackingLong: '-0.0125em',
-  titleMaxLines: 3,
-  titleMaxLinesWithDescription: 2,
-  bylineText: 28,
-  bylineWeight: 500,
-  bylineTracking: '0em',
-  descriptionText: 30,
-  descriptionWeight: 400,
-  descriptionLineHeight: 1.35,
-  descriptionMaxLines: 2,
-  descriptionTracking: '0em',
-  footerIcon: 32,
-  footerText: 28,
-  footerWeight: 500,
-  footerGap: 14,
-  footerTracking: '0em',
-  barHeight: 0,
-  railWidth: 600,
-  railStep: 24,
-  railDotRadius: 2,
-  railStrokeWidth: 1,
 }
 
 export const resolveSizes = (sizes: Partial<Sizes> = {}): Sizes => {

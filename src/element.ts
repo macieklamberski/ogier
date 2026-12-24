@@ -2,7 +2,9 @@ import type { Font } from 'satori'
 import { getFontWeights, render, resolveSizes } from './layout.js'
 import locales from './locales.json' with { type: 'json' }
 import { dark } from './themes/dark.js'
-import type { Card, ImageRef, Node, RenderContext, Slot, Style } from './types/index.js'
+import type { Card, ImageRef, Slot } from './types/card.js'
+import type { Node, RenderContext } from './types/render.js'
+import type { Style } from './types/style.js'
 import { type LoadedFonts, type LoadFamily, loadFonts } from './utils/fonts.js'
 import { type LoadFile, loadIcon, loadImage } from './utils/images.js'
 

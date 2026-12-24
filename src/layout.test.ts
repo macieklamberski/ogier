@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import { defaultSizes, getFontWeights, render, resolveSizes } from './layout.js'
+import { defaultSizes } from './defaults.js'
+import { getFontWeights, render, resolveSizes } from './layout.js'
 import { dark } from './themes/dark.js'
-import type { Node, RenderContext } from './types/index.js'
+import type { Node, RenderContext } from './types/render.js'
 
 const collectNodes = (node: Node | undefined, nodes: Array<Node> = []): Array<Node> => {
   if (!node) {

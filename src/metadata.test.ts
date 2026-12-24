@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { composeMetadata, composeMetaTags, getImageUrl } from './metadata.js'
-import type { Metadata, MetaTag } from './types/index.js'
+import type { Metadata, MetaTag } from './types/metadata.js'
 
 describe('getImageUrl', () => {
   it('should turn the page path into a dashed png under the image dir', () => {
