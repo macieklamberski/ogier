@@ -15,7 +15,7 @@ updates:
     ignore:
       # Fontsource 6 ships WOFF2 only, which the satori inside Next's ImageResponse cannot read.
       - dependency-name: '@fontsource/*'
-        update-types: ['version-update:semver-major']
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /
