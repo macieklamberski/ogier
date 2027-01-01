@@ -16,7 +16,7 @@
     "@fontsource/space-grotesk": "^5.3.1",
     "@fontsource/space-mono": "^5.3.1",
     "@fontsource/young-serif": "^5.3.1",
-    "@tabler/icons": "^3.60.0"
+    "@tabler/icons": "^3.65.0"
   },
   "dependencies": {
     "@fontsource/literata": "^5.3.1"
