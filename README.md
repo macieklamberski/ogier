@@ -140,6 +140,8 @@ const { element, fonts, width, height } = await renderElement(card, style)
 return new ImageResponse(element, { width, height, fonts })
 ```
 
+`ImageResponse` in Next 16.5 cannot read WOFF2, the only format in Fontsource 6. For a family you install yourself, take version 5: `npm install @fontsource/<slug>@5`. `renderSvg` and `renderPng` read both versions.
+
 `renderElement` from `ogier` needs the Node.js runtime, because it reads fonts and images with Node built-ins. A bundler that follows its imports also reaches resvg's native binary, which Turbopack refuses to bundle. Import from `ogier/lite` for those.
 
 ### `ogier/lite`
@@ -247,4 +249,4 @@ const image = next({ style, card, headers: { 'Cache-Control': 'public, max-age=8
 
 The older `next(style, card)` form still works and is deprecated.
 
-With `output: 'standalone'`, Next does not copy the `@fontsource` files into the build. Pass the fonts as files, or add `./node_modules/@fontsource/**/*.woff` to `outputFileTracingIncludes`.
+With `output: 'standalone'`, Next does not copy the `@fontsource` files into the build. Pass the fonts as files, or add `./node_modules/@fontsource/**/*.{woff,woff2}` to `outputFileTracingIncludes`.

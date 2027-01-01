@@ -8,8 +8,12 @@ import { resolvePackageFile } from './packages.js'
 const subsets = ['latin', 'latin-ext']
 const fontWeights = [100, 200, 300, 400, 500, 600, 700, 800, 900]
 
+// Fontsource 6 ships WOFF2 only. WOFF goes first, since the satori inside Next's ImageResponse
+// cannot read WOFF2.
 const resolveFontFile = (family: string, subset: string, weight: number) => {
-  return resolvePackageFile(`@fontsource/${family}/files/${family}-${subset}-${weight}-normal.woff`)
+  const path = `@fontsource/${family}/files/${family}-${subset}-${weight}-normal`
+
+  return resolvePackageFile(`${path}.woff`) ?? resolvePackageFile(`${path}.woff2`)
 }
 
 // A family that does not ship a weight falls back to the nearest one it does, the lighter on a tie,
