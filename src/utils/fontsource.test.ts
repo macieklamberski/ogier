@@ -78,6 +78,43 @@ describe('loadFontsourceFamily', () => {
     expect(await loadFontsourceFamily('label', 'example-mono', [400, 500])).toEqual(expected)
   })
 
+  it('should load the WOFF2 file of a family that ships no WOFF', async () => {
+    await installFamily('example-serif', ['example-serif-latin-400-normal.woff2'])
+
+    const expected: Awaited<ReturnType<LoadFamily>> = {
+      fonts: [
+        {
+          name: 'title-latin',
+          weight: 400,
+          data: Buffer.from('example-serif-latin-400-normal.woff2'),
+        },
+      ],
+      family: 'title-latin',
+    }
+
+    expect(await loadFontsourceFamily('title', 'example-serif', [400])).toEqual(expected)
+  })
+
+  it('should load the WOFF file of a family that ships both formats', async () => {
+    await installFamily('example-slab', [
+      'example-slab-latin-400-normal.woff',
+      'example-slab-latin-400-normal.woff2',
+    ])
+
+    const expected: Awaited<ReturnType<LoadFamily>> = {
+      fonts: [
+        {
+          name: 'title-latin',
+          weight: 400,
+          data: Buffer.from('example-slab-latin-400-normal.woff'),
+        },
+      ],
+      family: 'title-latin',
+    }
+
+    expect(await loadFontsourceFamily('title', 'example-slab', [400])).toEqual(expected)
+  })
+
   it('should throw with the install command when the family is not installed', () => {
     const throwing = () => loadFontsourceFamily('title', 'roboto', [400])
 
