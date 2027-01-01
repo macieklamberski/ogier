@@ -106,13 +106,7 @@ export type Sizes = {
 export type FontRole = 'title' | 'body' | 'label'
 
 export type FontElement =
-  | 'title'
-  | 'description'
-  | 'header'
-  | 'aside'
-  | 'eyebrow'
-  | 'byline'
-  | 'footer'
+  'title' | 'description' | 'header' | 'aside' | 'eyebrow' | 'byline' | 'footer'
 
 export type FontFile = {
   data: Uint8Array | ArrayBuffer
