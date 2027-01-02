@@ -97,7 +97,7 @@ export type Sizes = {
   barHeight: number
   railWidth: number
   railStep: number
-  /** @deprecated Use `railStep` instead. */
+  /** @deprecated Use `railStep` instead. Removed in 2.0.0. */
   railDotStep?: number
   railDotRadius: number
   railStrokeWidth: number
