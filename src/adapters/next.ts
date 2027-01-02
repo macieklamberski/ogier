@@ -25,7 +25,7 @@ export type NextImage = {
 
 type Next = {
   (options: NextOptions): NextImage
-  /** @deprecated Use `next({ style, card })` instead. */
+  /** @deprecated Use `next({ style, card })` instead. Removed in 2.0.0. */
   (style: Style, resolve: NextResolve): NextImage
 }
 
